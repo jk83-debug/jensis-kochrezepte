@@ -205,6 +205,24 @@
   .sform .row2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
   .sform .pic{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   .sform .pic img{width:132px;height:99px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+  .sform .thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+  .sform .thumbs:empty{display:none}
+  .sform .th{position:relative}
+  .sform .th img{display:block;width:96px;height:120px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#fff}
+  .sform .th.food img{width:132px;height:99px}
+  .sform .th button{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;border:0;background:#C0392B;color:#fff;font-weight:800;cursor:pointer;line-height:26px;padding:0}
+  .sform .th span{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:1px 6px;border-radius:6px}
+  .sform .box{border:1px dashed var(--line);border-radius:14px;padding:14px 16px;margin-top:16px}
+  .sform .box h3{margin:0 0 4px;font-size:16px;color:var(--head)}
+  .sform .box p{margin:0 0 12px;color:var(--muted);font-size:14px}
+  .sform .or{text-align:center;color:var(--muted);font-weight:700;margin:16px 0 0;font-size:14px}
+  .sform .opt{font-weight:400;color:var(--muted)}
+  .subcta{display:flex;align-items:center;gap:14px;margin:22px 0 4px;padding:14px 18px;border-radius:16px;background:var(--blue);color:#fff;text-decoration:none;box-shadow:0 6px 18px rgba(22,58,92,.22)}
+  .subcta .ic{font-size:26px;line-height:1}
+  .subcta b{display:block;font-size:17px}
+  .subcta small{display:block;font-size:13px;opacity:.85;margin-top:2px}
+  .subcta .go{margin-left:auto;font-size:28px;opacity:.8}
+  .subcta:hover{filter:brightness(1.08)}
   .sform .req{color:#C0392B}
   .sform .msg{margin-top:12px}
   @media (max-width:560px){ .sform .row2{grid-template-columns:1fr} }
@@ -274,13 +292,13 @@
       <a href="#">📖 Rezepte</a>
       <a href="#einkauf">🛒 Einkaufsliste <span class="badge" id="cartN">0</span></a>
       <a href="#woche">📅 Wochenplan</a>
-      <a href="#einreichen">➕ Rezept einreichen</a>
       <a href="#daten">⚙️ Einstellungen</a>
       <button type="button" id="theme" title="Hell / Dunkel / Automatisch"></button>
     </nav>
   </header>
 
   <section id="list">
+    <a class="subcta" href="#einreichen"><span class="ic">➕</span><span><b>Rezept einreichen</b><small>Dein Lieblingsrezept fürs Kochbuch – abtippen oder einfach abfotografieren</small></span><span class="go">›</span></a>
     <div class="tools">
       <label class="search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -303,7 +321,7 @@
   <section id="woche" class="page" hidden></section>
   <section id="einreichen" class="page" hidden></section>
   <section id="daten" class="page" hidden></section>
-  <footer>Eigenes Lieblingsrezept? Über <a href="#einreichen">➕ Rezept einreichen</a> an Jens schicken – dann steht es bald hier.</footer>
+  <footer>Jensis Kochrezepte – Die BESTEN die WO gibt</footer>
 </div>
 <div id="cook" hidden></div>
 <div id="timers" hidden></div>
@@ -755,9 +773,9 @@
         <div class="body"><div class="num">Schritt ${i+1} von ${n}</div><h2>${esc(s.titel||"")}</h2>
           ${need.length?`<div class="need"><b>Dafür brauchst du</b><ul>${need.map(z=>`<li>${esc((amount(z,f)?amount(z,f)+" ":"")+z.name)}</li>`).join("")}</ul></div>`:""}
           <div class="txt">${esc(s.text)}</div><div style="margin-top:14px">${timerChips(s.text,s.titel||r.titel)}</div></div>
-        <div class="bottom"><button class="btn" id="cp" ${i===0?"disabled":""}>← Zurück</button><button class="btn prim" id="cn">${i===n-1?"✓ Fertig":"Weiter →"}</button></div>`;
+        <div class="bottom"><button class="btn" id="cp">${i===0?"← Zum Rezept":"← Zurück"}</button><button class="btn prim" id="cn">${i===n-1?"✓ Fertig":"Weiter →"}</button></div>`;
       $("#cmic").onclick=micOnce; $("#chf").onchange=e=>{ store("kb-voice-hf",e.target.checked?"1":"0"); e.target.checked?hfStart():hfStop(); }; vMark();
-      $("#cx").onclick=close; $("#cp").onclick=()=>go(-1); $("#cn").onclick=()=>{ if(i===n-1) close(); else go(1); };
+      $("#cx").onclick=close; $("#cp").onclick=()=>{ if(i===0) close(); else go(-1); }; $("#cn").onclick=()=>{ if(i===n-1) close(); else go(1); };
       if($("#cs")){ $("#cs").onclick=()=>{ if(speaking()){ stopSpeak(); } else readStep(); };
         $("#ca").onchange=e=>{ store("kb-tts-auto",e.target.checked?"1":"0"); if(e.target.checked) readStep(); }; }
     }
@@ -923,7 +941,7 @@
     if(rx(/\b(timer|wecker|kurzzeitwecker|eieruhr)\b/)||rx(/^wie lange (noch|dauert)|^restzeit|^wie viel zeit/)){ if(!dry) vTimer(raw,t); return true; }
     if(ctl){
       if(rx(/^(weiter|nächster?n?( schritt)?|vor|vorwärts|und weiter|okay weiter|ok weiter|next)$/)||rx(/^(weiter|nächster schritt)\b/)){ if(!dry){ if(ctl.cur()>=ctl.n-1) vAnswer(raw,"Das war der letzte Schritt. Sag beenden, wenn du fertig bist."); else ctl.go(1); } return true; }
-      if(rx(/^(zurück|vorheriger?( schritt)?|voriger?( schritt)?|einen zurück|schritt zurück)\b/)){ if(!dry){ if(ctl.cur()===0) vAnswer(raw,"Du bist schon beim ersten Schritt."); else ctl.go(-1); } return true; }
+      if(rx(/^(zurück|vorheriger?( schritt)?|voriger?( schritt)?|einen zurück|schritt zurück)\b/)){ if(!dry){ if(ctl.cur()===0){ vAnswer(raw,"Zurück zum Rezept."); ctl.close(); } else ctl.go(-1); } return true; }
       if(rx(/^(wiederhol|nochmal|noch mal|noch einmal|vorlesen|lies|lese|was steht|wie bitte)/)){ if(!dry){ stopSpeak(); ctl.readStep(); } return true; }
       if(rx(/\bzutaten\b/)){ if(!dry) ctl.readIngs(rx(/\balle\b/)); return true; }
       const sm=/^(gehe? (zu )?)?schritt (\S+)$/.exec(t); if(sm&&numw(sm[3])){ if(!dry) ctl.goto(numw(sm[3])-1); return true; }
@@ -1098,81 +1116,115 @@
     if(cb.checked) wakeOn();
   }
 
-  // ---------- Rezept einreichen (FEAT-10) ----------
-  // Freunde & Familie füllen ein Formular aus; „An Jens schicken“ öffnet das Teilen-Menü (WhatsApp, Mail …) mit Text und Foto.
-  // Kein Konto, kein Passwort, keine Zugangsdaten in der App. Name und Entwurf werden auf dem Gerät gemerkt.
-  const SUBF=["titel","kat","port","zut","zub","link","tipp"];
-  let subPic=null;
-  function shrinkPic(file){ return new Promise((res,rej)=>{ const url=URL.createObjectURL(file), img=new Image();
-    img.onload=()=>{ try{ const s=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight)), c=document.createElement("canvas");
+  // ---------- Rezept einreichen (FEAT-10, FEAT-11) ----------
+  // Freunde & Familie füllen ein Formular aus – oder fotografieren das Rezept einfach ab (bis 4 Seiten) plus ein Foto vom Essen.
+  // „An Jens schicken“ öffnet das Teilen-Menü (WhatsApp, Mail …) mit Text und allen Fotos. Kein Konto, kein Passwort.
+  // App 2.4: alle Fotos in einer Nachricht (Brücke shareFiles) · App 2.3: Fotos nacheinander (shareFile) · App 2.2: nur Text.
+  const SUBF=["titel","kat","port","zut","zub","link","tipp"], MAXPAGES=4;
+  const SP={pages:[],food:null,queue:null};
+  function shrinkPic(file,max,q){ return new Promise((res,rej)=>{ const url=URL.createObjectURL(file), img=new Image();
+    img.onload=()=>{ try{ const s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)), c=document.createElement("canvas");
         c.width=Math.max(1,Math.round(img.naturalWidth*s)); c.height=Math.max(1,Math.round(img.naturalHeight*s));
         const g=c.getContext("2d"); g.fillStyle="#fff"; g.fillRect(0,0,c.width,c.height); g.drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url);
-        c.toBlob(b=>b?res({blob:b,url:URL.createObjectURL(b)}):rej(new Error("toBlob")),"image/jpeg",0.85); }catch(e){ rej(e); } };
+        c.toBlob(b=>b?res({blob:b,url:URL.createObjectURL(b)}):rej(new Error("toBlob")),"image/jpeg",q); }catch(e){ rej(e); } };
     img.onerror=()=>{ URL.revokeObjectURL(url); rej(new Error("img")); }; img.src=url; }); }
   function b64(blob){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(",")[1]||""); r.onerror=rej; r.readAsDataURL(blob); }); }
-  function dropPic(){ if(subPic){ try{ URL.revokeObjectURL(subPic.url); }catch(e){} } subPic=null; }
-  function showPic(){ const i=$("#s-prev"), x=$("#s-picx"); if(!i) return; i.hidden=x.hidden=!subPic; if(subPic) i.src=subPic.url; else i.removeAttribute("src"); }
-  function saveDraft(){ const d={}; SUBF.forEach(k=>{ const f=$("#s-"+k); if(f&&f.value.trim()) d[k]=f.value; }); jset("kb-sub-draft",d); }
+  function freePic(p){ if(p){ try{ URL.revokeObjectURL(p.url); }catch(e){} } }
+  function drawPics(){ const t=$("#s-pages"), f=$("#s-food"); if(!t) return;
+    t.innerHTML=SP.pages.map((p,k)=>`<div class="th"><img src="${p.url}" alt="Rezept-Foto ${k+1}"><span>Seite ${k+1}</span><button type="button" data-k="${k}" aria-label="Seite ${k+1} entfernen">✕</button></div>`).join("");
+    t.querySelectorAll("button").forEach(b=>b.onclick=()=>{ const k=+b.dataset.k; freePic(SP.pages[k]); SP.pages.splice(k,1); SP.queue=null; drawPics(); });
+    f.innerHTML=SP.food?`<div class="th food"><img src="${SP.food.url}" alt="Foto vom Essen"><button type="button" aria-label="Foto entfernen">✕</button></div>`:"";
+    if(SP.food) f.querySelector("button").onclick=()=>{ freePic(SP.food); SP.food=null; SP.queue=null; drawPics(); };
+    $("#s-pagebtn").hidden=SP.pages.length>=MAXPAGES; $("#s-pagebtn").firstChild.textContent=SP.pages.length?"📄 Weitere Seite hinzufügen":"📄 Rezept fotografieren / wählen";
+    $("#s-foodbtn").firstChild.textContent=SP.food?"🍽 Anderes Foto wählen":"🍽 Foto vom Essen wählen";
+    const opt=SP.pages.length>0; document.querySelectorAll(".sform .need").forEach(x=>x.hidden=opt); document.querySelectorAll(".sform .opt-hint").forEach(x=>x.hidden=!opt); }
+  function saveDraft(){ const d={}; SUBF.forEach(k=>{ const f=$("#s-"+k); if(f&&f.value.trim()) d[k]=f.value; }); jset("kb-sub-draft",d); SP.queue=null; }
   function subVal(k){ const f=$("#s-"+k); return f?f.value.trim():""; }
+  function subSlug(){ return (subVal("titel").replace(/[^0-9A-Za-zÄÖÜäöüß -]/g,"").trim().replace(/\s+/g,"-")||"Rezept").slice(0,40); }
+  function subFiles(){ const sl=subSlug(), n=SP.pages.length, L=SP.pages.map((p,k)=>({name:"Rezept-"+sl+(n>1?"-Seite-"+(k+1):"")+".jpg",blob:p.blob,what:n>1?"Rezept, Seite "+(k+1):"Rezept"}));
+    if(SP.food) L.push({name:"Essen-"+sl+".jpg",blob:SP.food.blob,what:"Foto vom Essen"}); return L; }
   function subText(){ const v=subVal, L=["🍳 Rezept für „Jensis Kochrezepte“","","Von: "+v("name"),"Rezept: "+v("titel")];
     if(v("kat")) L.push("Kategorie: "+v("kat")); if(v("port")) L.push("Für: "+v("port"));
-    L.push("","Zutaten:",...v("zut").split(/\n+/).map(x=>x.trim().replace(/^[-–•*·]\s*/,"")).filter(Boolean).map(x=>"• "+x));
-    L.push("","Zubereitung:",v("zub"));
+    if(SP.pages.length) L.push("","📄 Rezept als Foto angehängt"+(SP.pages.length>1?" ("+SP.pages.length+" Seiten)":"")+".");
+    const z=v("zut").split(/\n+/).map(x=>x.trim().replace(/^[-–•*·]\s*/,"")).filter(Boolean);
+    if(z.length) L.push("","Zutaten:",...z.map(x=>"• "+x));
+    if(v("zub")) L.push("","Zubereitung:",v("zub"));
     if(v("tipp")) L.push("","Tipps: "+v("tipp"));
     if(v("link")) L.push("","Link: "+v("link"));
-    if(subPic) L.push("","📷 Foto ist angehängt.");
+    if(SP.food) L.push("","🍽 Foto vom Essen ist angehängt.");
     return L.join("\n"); }
+  // App 2.3: Fotos einzeln nacheinander teilen
+  function queueStep(){ const q=SP.queue, msg=$("#s-msg"); if(!q) return; const f=q.files[q.i];
+    b64(f.blob).then(d=>{ A().shareFile(f.name,d,"image/jpeg",q.subj,q.i===0?q.txt:"📷 "+f.what+" zu „"+subVal("titel")+"“ ("+(q.i+1)+" von "+q.files.length+")");
+      q.i++; if(q.i<q.files.length){ msg.innerHTML=`✓ Teil ${q.i} von ${q.files.length} ist im Teilen-Menü. Wenn verschickt: <button type="button" class="btn small prim" id="s-next">📤 Nächstes Foto senden (${q.i+1} von ${q.files.length})</button>`; $("#s-next").onclick=queueStep; }
+      else { SP.queue=null; msg.innerHTML="✓ Alles unterwegs – danke! 💙"; } }); }
   async function sendSub(){ const v=subVal, msg=$("#s-msg");
-    const miss=[["name","deinen Namen"],["titel","den Namen des Rezepts"],["zut","die Zutaten"],["zub","die Zubereitung"]].filter(([k])=>!v(k));
-    if(miss.length){ const t=miss.map(m=>m[1]); msg.innerHTML="⚠️ Bitte noch "+esc(t.length>1?t.slice(0,-1).join(", ")+" und "+t[t.length-1]:t[0])+" eintragen."; $("#s-"+miss[0][0]).focus(); return; }
+    const miss=[["name","deinen Namen"],["titel","den Namen des Rezepts"]].filter(([k])=>!v(k));
+    if(!SP.pages.length){ if(!v("zut")) miss.push(["zut","die Zutaten"]); if(!v("zub")) miss.push(["zub","die Zubereitung"]); }
+    if(miss.length){ const t=miss.map(m=>m[1]); msg.innerHTML="⚠️ Bitte noch "+esc(t.length>1?t.slice(0,-1).join(", ")+" und "+t[t.length-1]:t[0])+" eintragen"+(SP.pages.length?"":" – oder das Rezept einfach abfotografieren")+"."; $("#s-"+miss[0][0]).focus(); return; }
     store("kb-sub-name",v("name"));
-    const txt=subText(), subj="Rezept für Jensis Kochrezepte: "+v("titel");
-    const fname=(v("titel").replace(/[^0-9A-Za-zÄÖÜäöüß -]/g,"").trim().replace(/\s+/g,"-")||"Rezept")+".jpg";
-    const ok="✓ Teilen-Menü ist offen – wähle Jens in WhatsApp oder Mail und schick es ab. Danke! 💙";
+    const txt=subText(), subj="Rezept für Jensis Kochrezepte: "+v("titel"), files=subFiles();
+    const hd=SP.pages.length?"<br>💡 Tipp WhatsApp: vor dem Senden oben auf <b>HD</b> tippen, dann bleibt die Rezept-Schrift scharf.":"";
+    const ok="✓ Teilen-Menü ist offen – wähle Jens in WhatsApp oder Mail und schick es ab. Danke! 💙"+hd;
     try{
       if(A()){
-        if(subPic&&A().shareFile){ A().shareFile(fname,await b64(subPic.blob),"image/jpeg",subj,txt); msg.innerHTML=ok; return; }
-        if(A().share){ A().share(subj,txt); msg.innerHTML=subPic?"✓ Text geteilt. Diese App-Version kann das Foto noch nicht mitschicken – bitte in WhatsApp extra anhängen (ab App 2.3 geht es direkt).":ok; return; } }
+        if(files.length&&A().shareFiles){ const list=[]; for(const f of files) list.push({name:f.name,mime:"image/jpeg",data:await b64(f.blob)});
+          try{ A().copy&&A().copy(txt); }catch(e){}
+          A().shareFiles(JSON.stringify(list),subj,txt); msg.innerHTML=ok+"<br>Der Text ist zusätzlich kopiert – falls er bei WhatsApp fehlt, einfach einfügen."; return; }
+        if(files.length&&A().shareFile){
+          if(files.length===1){ A().shareFile(files[0].name,await b64(files[0].blob),"image/jpeg",subj,txt); msg.innerHTML=ok; return; }
+          SP.queue={files,i:0,subj,txt}; queueStep(); return; }
+        if(A().share){ A().share(subj,txt); msg.innerHTML=files.length?"✓ Text geteilt. Diese App-Version kann noch keine Fotos mitschicken – bitte in WhatsApp extra anhängen (ab App 2.3 geht es direkt).":ok; return; } }
       if(navigator.share){
-        const file=subPic?new File([subPic.blob],fname,{type:"image/jpeg"}):null;
-        if(file&&navigator.canShare&&navigator.canShare({files:[file]})){ try{ await navigator.clipboard.writeText(txt); }catch(e){}
-          await navigator.share({files:[file],title:subj,text:txt}); msg.innerHTML=ok+"<br>Falls der Text in WhatsApp fehlt: Er ist auch kopiert – einfach einfügen."; return; }
-        await navigator.share({title:subj,text:txt}); msg.innerHTML=subPic?"✓ Text geteilt – das Foto bitte extra anhängen.":ok; return; }
+        const fl=files.map(f=>new File([f.blob],f.name,{type:"image/jpeg"}));
+        if(fl.length&&navigator.canShare&&navigator.canShare({files:fl})){ try{ await navigator.clipboard.writeText(txt); }catch(e){}
+          await navigator.share({files:fl,title:subj,text:txt}); msg.innerHTML=ok+"<br>Falls der Text in WhatsApp fehlt: Er ist auch kopiert – einfach einfügen."; return; }
+        await navigator.share({title:subj,text:txt}); msg.innerHTML=files.length?"✓ Text geteilt – die Fotos bitte extra anhängen.":ok; return; }
     }catch(e){ if(e&&e.name==="AbortError"){ msg.textContent="Teilen abgebrochen – dein Entwurf bleibt gespeichert."; return; } }
-    await copyText(txt,null); msg.innerHTML="📋 Teilen geht hier nicht – der Text ist <b>kopiert</b>. Einfach in WhatsApp oder eine Mail an Jens einfügen"+(subPic?" und das Foto extra anhängen":"")+"."; }
+    await copyText(txt,null); msg.innerHTML="📋 Teilen geht hier nicht – der Text ist <b>kopiert</b>. Einfach in WhatsApp oder eine Mail an Jens einfügen"+(files.length?" und die Fotos extra anhängen":"")+"."; }
   function pageSubmit(){
     const el=$("#einreichen"), d=jget("kb-sub-draft",{});
-    el.innerHTML=`<h2>➕ Rezept einreichen</h2>
-      <p class="lead">Du hast ein Lieblingsrezept? Trag es hier ein und schick es an Jens. Er nimmt es ins Kochbuch auf – dann bekommen es alle automatisch, auch in der App.</p>
+    el.innerHTML=`<button class="back" id="sback">← Alle Rezepte</button>
+      <h2>➕ Rezept einreichen</h2>
+      <p class="lead">Du hast ein Lieblingsrezept? Schick es an Jens – abgetippt oder einfach abfotografiert. Er nimmt es ins Kochbuch auf, dann bekommen es alle automatisch, auch in der App.</p>
       <form class="panel sform" id="sform" novalidate>
         <label class="f" for="s-name">Dein Name <span class="req">*</span> <small>– erscheint als „👪 Rezept von …“ (für alle sichtbar)</small></label>
         <input type="text" id="s-name" maxlength="40" autocomplete="given-name" placeholder="z. B. Schwesterchen" value="${esc(store("kb-sub-name")||"")}">
         <label class="f" for="s-titel">Name des Rezepts <span class="req">*</span></label>
         <input type="text" id="s-titel" maxlength="80" placeholder="z. B. Omas Apfelkuchen">
-        <div class="row2"><div><label class="f" for="s-kat">Kategorie</label><select id="s-kat"><option value="">– bitte wählen –</option>${KATS.map(k=>`<option>${esc(k)}</option>`).join("")}</select></div>
-          <div><label class="f" for="s-port">Für wie viele?</label><input type="text" id="s-port" maxlength="40" placeholder="z. B. 4 Portionen, 1 Blech"></div></div>
-        <label class="f" for="s-zut">Zutaten <span class="req">*</span> <small>– eine pro Zeile, mit Menge</small></label>
+        <div class="box"><h3>📄 Rezept abfotografieren <span class="opt">– spart das Abtippen</span></h3>
+          <p>Kochbuchseite, Zettel oder Screenshot – bis zu ${MAXPAGES} Seiten. Achte auf gutes Licht und dass alles scharf und lesbar ist.</p>
+          <div class="thumbs" id="s-pages"></div>
+          <label class="btn" id="s-pagebtn">📄 Rezept fotografieren / wählen<input type="file" id="s-pagein" accept="image/*" multiple hidden></label></div>
+        <p class="or">– oder abtippen –</p>
+        <label class="f" for="s-zut">Zutaten <span class="req need">*</span> <small class="opt-hint" hidden>(optional, steht ja auf dem Foto)</small> <small>– eine pro Zeile, mit Menge</small></label>
         <textarea id="s-zut" placeholder="250 g Mehl&#10;2 Eier&#10;1 Prise Salz"></textarea>
-        <label class="f" for="s-zub">Zubereitung <span class="req">*</span> <small>– gern mit Temperatur und Zeiten</small></label>
-        <textarea id="s-zub" style="min-height:160px" placeholder="1. Backofen auf 180 °C Ober-/Unterhitze vorheizen.&#10;2. …"></textarea>
+        <label class="f" for="s-zub">Zubereitung <span class="req need">*</span> <small class="opt-hint" hidden>(optional)</small> <small>– gern mit Temperatur und Zeiten</small></label>
+        <textarea id="s-zub" style="min-height:140px" placeholder="1. Backofen auf 180 °C Ober-/Unterhitze vorheizen.&#10;2. …"></textarea>
+        <div class="box"><h3>🍽 Foto vom Essen <span class="opt">(optional – am liebsten ein eigenes)</span></h3>
+          <div class="thumbs" id="s-food"></div>
+          <label class="btn" id="s-foodbtn">🍽 Foto vom Essen wählen<input type="file" id="s-foodin" accept="image/*" hidden></label></div>
+        <div class="row2"><div><label class="f" for="s-kat">Kategorie <span class="opt">(optional)</span></label><select id="s-kat"><option value="">– bitte wählen –</option>${KATS.map(k=>`<option>${esc(k)}</option>`).join("")}</select></div>
+          <div><label class="f" for="s-port">Für wie viele? <span class="opt">(optional)</span></label><input type="text" id="s-port" maxlength="40" placeholder="z. B. 4 Portionen, 1 Blech"></div></div>
         <label class="f" for="s-link">Link <small>(optional, z. B. Instagram, YouTube, Chefkoch)</small></label>
         <input type="url" id="s-link" inputmode="url" placeholder="https://…">
         <label class="f" for="s-tipp">Tipps / Anmerkungen <small>(optional)</small></label>
         <textarea id="s-tipp" style="min-height:70px" placeholder="z. B. Schmeckt am nächsten Tag noch besser."></textarea>
-        <label class="f">Foto vom Essen <small>(optional – am liebsten ein eigenes)</small></label>
-        <div class="pic"><label class="btn">📷 Foto wählen<input type="file" id="s-pic" accept="image/*" hidden></label><img id="s-prev" alt="Foto-Vorschau" hidden><button type="button" class="btn small" id="s-picx" hidden>✕ Foto entfernen</button></div>
         <div class="actions" style="margin-top:20px"><button type="submit" class="btn prim" id="s-send">📤 An Jens schicken</button><button type="button" class="btn" id="s-clear">🧹 Formular leeren</button></div>
         <div class="msg" id="s-msg" role="status"></div>
       </form>
-      <p class="hint">Beim Abschicken öffnet sich das Teilen-Menü deines Handys – wähle WhatsApp, Mail o. Ä. und schick es an Jens. Kein Konto, kein Passwort nötig. Dein Entwurf bleibt gespeichert, bis du das Formular leerst.</p>`;
+      <p class="hint">Beim Abschicken öffnet sich das Teilen-Menü deines Handys – wähle WhatsApp, Mail o. Ä. und schick es an Jens. Kein Konto, kein Passwort nötig. Dein Text-Entwurf bleibt gespeichert, bis du das Formular leerst.</p>`;
+    $("#sback").onclick=()=>{ location.hash=""; };
     SUBF.forEach(k=>{ const f=$("#s-"+k); if(d[k]!=null) f.value=d[k]; f.addEventListener("input",saveDraft); f.addEventListener("change",saveDraft); });
     $("#s-name").addEventListener("input",()=>store("kb-sub-name",$("#s-name").value.trim()));
-    showPic();
-    $("#s-pic").onchange=async e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=""; if(!f) return; const msg=$("#s-msg"); msg.textContent="Foto wird vorbereitet …";
-      try{ const p=await shrinkPic(f); dropPic(); subPic=p; msg.textContent=""; }catch(err){ msg.textContent="⚠️ Das Foto ließ sich nicht öffnen – bitte ein anderes wählen (JPG oder PNG)."; } showPic(); };
-    $("#s-picx").onclick=()=>{ dropPic(); showPic(); };
+    drawPics();
+    $("#s-pagein").onchange=async e=>{ const fs=[...(e.target.files||[])]; e.target.value=""; if(!fs.length) return; const msg=$("#s-msg"); msg.textContent="Foto wird vorbereitet …"; let bad=0, over=0;
+      for(const f of fs){ if(SP.pages.length>=MAXPAGES){ over++; continue; } try{ SP.pages.push(await shrinkPic(f,2400,0.88)); }catch(err){ bad++; } }
+      SP.queue=null; msg.textContent=bad?"⚠️ Ein Foto ließ sich nicht öffnen – bitte JPG oder PNG nehmen.":over?"Mehr als "+MAXPAGES+" Seiten gehen nicht – bei längeren Rezepten lieber abtippen oder einen Link schicken.":""; drawPics(); };
+    $("#s-foodin").onchange=async e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=""; if(!f) return; const msg=$("#s-msg"); msg.textContent="Foto wird vorbereitet …";
+      try{ const p=await shrinkPic(f,1600,0.85); freePic(SP.food); SP.food=p; msg.textContent=""; }catch(err){ msg.textContent="⚠️ Das Foto ließ sich nicht öffnen – bitte ein anderes wählen (JPG oder PNG)."; } SP.queue=null; drawPics(); };
     const clr=$("#s-clear"); clr.onclick=()=>{ if(!clr.dataset.sure){ clr.dataset.sure="1"; clr.textContent="Wirklich leeren?"; setTimeout(()=>{ delete clr.dataset.sure; clr.textContent="🧹 Formular leeren"; },3000); return; }
-      store("kb-sub-draft",null); dropPic(); pageSubmit(); $("#s-msg").textContent="Formular geleert – dein Name bleibt gemerkt."; };
+      store("kb-sub-draft",null); SP.pages.forEach(freePic); freePic(SP.food); SP.pages=[]; SP.food=null; SP.queue=null; pageSubmit(); $("#s-msg").textContent="Formular geleert – dein Name bleibt gemerkt."; };
     $("#sform").onsubmit=e=>{ e.preventDefault(); sendSub(); };
   }
 
