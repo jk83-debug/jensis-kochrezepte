@@ -1,9 +1,9 @@
 {
- "stand": 3,
- "datum": "2026-11-26 20:12",
+ "stand": 4,
+ "datum": "2026-11-26 20:29",
  "minApp": 13,
  "dateien": {
-  "index.html": "a534cb319304e620ca3fa885bb340fc4ef34e78632f43591d55fab64e6f6e0e8",
+  "index.html": "f4b831f4818793e10b0b52f19c421e29cab8d70b7949a00c01e9db33d05ebfa8",
   "rezepte.js": "badd325602270cc707874150f3a14e77f504171ac65ed408b6e336309d4dd6dc",
   "daten.js": "e7961ecf438784ce77babcfd15c7ccaea1776868fe2820bf0e297e2b291e7278",
   "bilder/asia-bratnudeln.jpg": "627f47dc69a66e5408d52f184f57aaf8f0e222263e2564f7cf11e640b9b2368d",
