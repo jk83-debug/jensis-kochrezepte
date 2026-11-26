@@ -197,6 +197,17 @@
   .msg{font-size:14px;color:var(--brown);font-weight:700;min-height:20px;margin-top:8px}
 
   .msg a,.page a{color:var(--blue-t)}
+  .sform label.f{display:block;font-weight:700;color:var(--head);margin:16px 0 6px;font-size:14px}
+  .sform label.f:first-child{margin-top:0}
+  .sform label.f small{font-weight:400;color:var(--muted)}
+  .sform input[type=text],.sform input[type=url],.sform select,.sform textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;background:var(--notebg);color:var(--ink)}
+  .sform textarea{min-height:120px;resize:vertical}
+  .sform .row2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  .sform .pic{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .sform .pic img{width:132px;height:99px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+  .sform .req{color:#C0392B}
+  .sform .msg{margin-top:12px}
+  @media (max-width:560px){ .sform .row2{grid-template-columns:1fr} }
   /* Filter (IDEA-17) */
   .fchips{display:flex;flex-wrap:wrap;gap:8px;margin:-12px 0 24px}
   .fchip{border:1px dashed var(--brown);background:var(--paper);color:var(--brown);padding:6px 12px;border-radius:999px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
@@ -263,6 +274,7 @@
       <a href="#">📖 Rezepte</a>
       <a href="#einkauf">🛒 Einkaufsliste <span class="badge" id="cartN">0</span></a>
       <a href="#woche">📅 Wochenplan</a>
+      <a href="#einreichen">➕ Rezept einreichen</a>
       <a href="#daten">⚙️ Einstellungen</a>
       <button type="button" id="theme" title="Hell / Dunkel / Automatisch"></button>
     </nav>
@@ -289,8 +301,9 @@
   <section id="detail" class="detail" hidden></section>
   <section id="einkauf" class="page" hidden></section>
   <section id="woche" class="page" hidden></section>
+  <section id="einreichen" class="page" hidden></section>
   <section id="daten" class="page" hidden></section>
-  <footer>Neue Rezepte einfach an Claude schicken – sie werden hier eingetragen.</footer>
+  <footer>Eigenes Lieblingsrezept? Über <a href="#einreichen">➕ Rezept einreichen</a> an Jens schicken – dann steht es bald hier.</footer>
 </div>
 <div id="cook" hidden></div>
 <div id="timers" hidden></div>
@@ -772,7 +785,7 @@
   // Drei Wege: App (Brücke startListening → window.kbVoice), Claude-Vorschau (Fähigkeit „dictation“), Browser (Web Speech API, Chrome/Edge)
   const SRC=window.SpeechRecognition||window.webkitSpeechRecognition||null;
   let dict=null; try{ if(window.claude&&window.claude.use) window.claude.use("dictation").then(d=>{ dict=d||null; }).catch(()=>{}); }catch(e){}
-  const V={hf:false, mode:"", rec:null, live:false, ignoreUntil:0, fails:0, wait:null, dictBound:false};
+  const V={hf:false, hfKind:"", mode:"", rec:null, live:false, ignoreUntil:0, fails:0, wait:null, dictBound:false};
   function vBackend(){ if(A()&&A().startListening) return "app"; if(dict) return "dict"; if(SRC) return "web"; return ""; }
   function vToast(html,ms){ let t=$("#vtoast"); if(!t){ t=document.createElement("div"); t.id="vtoast"; t.setAttribute("role","status"); t.setAttribute("aria-live","polite"); document.body.appendChild(t); }
     t.innerHTML=html; t.hidden=false; clearTimeout(t._h); if(ms!==0) t._h=setTimeout(()=>{t.hidden=true;},ms||4500); }
@@ -787,16 +800,26 @@
       net: A() ? "Spracherkennung braucht Internet – oder das deutsche Offline-Sprachpaket von Google (Einstellungen → Google → Spracheingabe → Offline-Spracherkennung)." : "Spracherkennung braucht hier eine Internetverbindung.",
       unavail: "Auf diesem Handy ist keine Spracherkennung installiert. Bitte die Google-App bzw. „Speech Services by Google“ installieren oder aktualisieren.",
       lang: "Deutsche Spracherkennung ist nicht verfügbar – bitte in den Google-Einstellungen Deutsch für die Spracheingabe laden.",
-      nomatch: "Nichts verstanden – bitte noch einmal 🎤 tippen und deutlich sprechen."
+      nomatch: "Nichts verstanden – bitte noch einmal 🎤 tippen und deutlich sprechen.",
+      dl: "Das Sprachpaket für „freihändig“ konnte nicht geladen werden. Bitte Internet (am besten WLAN) prüfen und „freihändig“ noch einmal anhaken.",
+      model: "Das Sprachpaket für „freihändig“ ließ sich nicht starten. Es wird beim nächsten Anhaken von „freihändig“ neu geladen."
     };
     // Web Speech API und Android-SpeechRecognizer auf gemeinsame Gründe abbilden
     const map={"not-allowed":"perm","service-not-allowed":"perm","not_granted":"perm","dismissed":"perm","9":"perm","audio-capture":"mic","3":"mic","network":"net","1":"net","2":"net","4":"net",
-      "language-not-supported":"lang","12":"lang","13":"lang","unavailable":"unavail","none":"none","no-speech":"nomatch","6":"nomatch","7":"nomatch"};
+      "language-not-supported":"lang","12":"lang","13":"lang","unavailable":"unavail","none":"none","no-speech":"nomatch","6":"nomatch","7":"nomatch","hf-download":"dl","hf-model":"model"};
     const k=map[c]||(/not.?allowed|permission|denied/i.test(c)?"perm":null);
     return k?{k,t:M[k]}:{k:"other",t:"Spracherkennung hat nicht geklappt ("+c+")."}; }
   // Ereignisse aller Wege: {type:"start"|"result"|"error"|"end", texts:[…], code}
   function vEv(ev){
     if(ev.type==="start"){ V.live=true; vMark(); return; }
+    // App ab 2.3: Daueranhören mit eigenem Offline-Sprachpaket (Vosk)
+    if(ev.type==="hf-need"){ if(!V.hf) return;
+      vToast(`🎤 Für „freihändig“ lädt die App einmalig ein deutsches Sprachpaket (ca. ${ev.mb||45} MB). Danach hört sie im Kochmodus dauerhaft zu – ohne Piepen und auch offline.${ev.metered?"<br><b>Achtung: Du bist gerade im Mobilfunknetz.</b>":""}<br><button type="button" id="hfdl">Jetzt laden</button><button type="button" id="hfno">Abbrechen</button>`,0);
+      $("#hfdl").onclick=()=>{ vToast("⬇ Sprachpaket wird geladen …",0); try{ A().hfDownload(); }catch(e){} };
+      $("#hfno").onclick=()=>{ store("kb-voice-hf","0"); hfStop(); $("#vtoast").hidden=true; }; return; }
+    if(ev.type==="hf-progress"){ if(V.hf) vToast("⬇ Sprachpaket wird geladen … "+Math.max(0,Math.min(100,ev.pct|0))+" %",0); return; }
+    if(ev.type==="hf-loading"){ if(V.hf) vToast("🎤 Spracherkennung wird gestartet …",0); return; }
+    if(ev.type==="hf-ready"){ if(V.hf) vToast("🎤 Freihändig an – sag „weiter“, „zurück“, „wiederholen“, „Zutaten“, „Timer 10 Minuten“ oder „beenden“.",6000); return; }
     if(ev.type==="result"){ const texts=(ev.texts||[]).filter(Boolean);
       if(V.mode==="once"&&vBackend()==="dict"){ V.mode=""; try{ dict.stop(); }catch(e){} }
       if(!texts.length||(V.hf&&(Date.now()<V.ignoreUntil||speaking()))) return;
@@ -804,8 +827,8 @@
       V.fails=0; vHeard(texts); return; }
     if(ev.type==="error"){ const m=vMsg(ev.code);
       if(m.k==="nomatch"||ev.code==="aborted"||String(ev.code)==="5"||String(ev.code)==="8"||String(ev.code)==="11"){ if(!V.hf&&m.k==="nomatch"&&V.mode==="once") vToast(esc(m.t)); if(V.hf) V.fails++; return; }
-      V.hf=false; V.mode=""; hfBox(); vToast("⚠️ "+esc(m.t),9000); vMark(); return; }
-    if(ev.type==="end"){ V.live=false; V.rec=null; vMark(); if(V.mode==="once"&&!V.hf) V.mode=""; if(V.hf) vResume(); }
+      V.hf=false; V.hfKind=""; V.mode=""; V.live=false; hfBox(); vToast("⚠️ "+esc(m.t),9000); vMark(); return; }
+    if(ev.type==="end"){ V.live=false; V.rec=null; vMark(); if(V.mode==="once"&&!V.hf) V.mode=""; if(V.hf&&V.hfKind!=="vosk") vResume(); }
   }
   window.kbVoice=ev=>{ try{ vEv(typeof ev==="string"?JSON.parse(ev):ev); }catch(e){} };
   function vListen(){ const b=vBackend();
@@ -816,21 +839,32 @@
         dict.onState(({state})=>{ V.live=state==="listening"; vMark(); if(state!=="listening"&&V.hf){ V.hf=false; hfBox(); vToast("🎤 Freihändig pausiert – zum Fortsetzen „freihändig“ wieder anhaken."); } }); }
       try{ dict.start().catch(err=>vEv({type:"error",code:(err&&(err.code||err.name||err.message))||"not_granted"})); }catch(e){ vEv({type:"error",code:"start"}); return false; }
       return true; }
-    try{ const rec=new SRC(); rec.lang="de-DE"; rec.interimResults=false; rec.maxAlternatives=3; rec.continuous=false;
+    try{ const rec=new SRC(); rec.lang="de-DE"; rec.interimResults=false; rec.maxAlternatives=3; rec.continuous=!!V.hf;
       rec.onstart=()=>vEv({type:"start"});
-      rec.onresult=e=>{ const r=e.results[e.results.length-1]; if(r&&r.isFinal!==false) vEv({type:"result",texts:[...r].map(a=>a.transcript)}); };
+      rec.onresult=e=>{ const r=e.results[e.results.length-1]; if(r&&r.isFinal!==false) vEv({type:"result",texts:[...r].map(a=>a.transcript.trim())}); };
       rec.onerror=e=>vEv({type:"error",code:e.error}); rec.onend=()=>vEv({type:"end"});
       V.rec=rec; rec.start(); return true; }catch(e){ vEv({type:"error",code:"start"}); return false; } }
   function vAbort(){ const b=vBackend(); try{ if(b==="app"&&A().stopListening) A().stopListening(); else if(b==="dict"&&dict) dict.stop(); else if(V.rec) V.rec.abort(); }catch(e){} V.live=false; vMark(); }
   // Freihändig: nach jeder Erkennung neu zuhören – aber nie, solange vorgelesen wird
   function vResume(){ clearTimeout(V.wait); if(!V.hf||vBackend()==="dict") return;
     V.wait=setTimeout(function tick(){ if(!V.hf) return; if(speaking()||Date.now()<V.ignoreUntil){ V.wait=setTimeout(tick,300); return; } vListen(); }, V.fails>4?2000:350); }
-  function vQuiet(){ V.ignoreUntil=Date.now()+1500; if(V.hf&&V.live&&vBackend()!=="dict") vAbort(); }
+  function vQuiet(){ V.ignoreUntil=Date.now()+1500; if(V.hf&&V.live&&V.hfKind==="app") vAbort(); }
   function micOnce(){ if(V.hf){ vToast("🎤 Ich höre schon zu (freihändig)."); return; } if(V.live){ V.mode=""; vAbort(); return; }
     stopSpeak(); V.ignoreUntil=0; V.mode="once"; if(vListen()) vToast("🎤 Ich höre zu …",6000); }
   function hfStart(){ if(V.hf) return; V.hf=true; V.fails=0; hfBox();
+    if(A()&&A().hfStart){ V.hfKind="vosk"; try{ A().hfStart(hfGrammar()); return; }catch(e){ V.hfKind=""; } }
+    V.hfKind=vBackend();
     if(vListen()) vToast("🎤 Freihändig an – sag „weiter“, „zurück“, „wiederholen“, „Zutaten“, „Timer 10 Minuten“ oder „beenden“.",6000); }
-  function hfStop(){ if(!V.hf&&!V.live) return; V.hf=false; V.mode=""; clearTimeout(V.wait); vAbort(); hfBox(); }
+  function hfStop(){ if(!V.hf&&!V.live) return; const vosk=V.hfKind==="vosk"; V.hf=false; V.mode=""; clearTimeout(V.wait);
+    if(vosk){ try{ A().hfStop(); }catch(e){} V.live=false; vMark(); } else vAbort(); V.hfKind=""; hfBox(); }
+  // Wortliste für das Offline-Sprachpaket: nur Wörter, die im Kochmodus gebraucht werden → sehr treffsicher
+  function hfGrammar(){ const w=new Set(("weiter nächster nächste nächsten schritt vor vorwärts und okay zurück vorheriger vorherige voriger vorige "+
+      "wiederhole wiederholen nochmal noch mal einmal vorlesen lies lese was steht wie bitte zutaten alle gehe geh zu beenden beende fertig schließen ende "+
+      "kochmodus aus aufhören hilfe befehle stopp stop stoppen stoppe ruhe leise still halt sei timer wecker eieruhr starten start abbrechen löschen "+
+      "lange dauert restzeit viel zeit für minuten minute sekunden sekunde stunde stunden").split(" "));
+    Object.keys(NUMW).forEach(k=>w.add(k));
+    const E=["ein","zwei","drei","vier","fünf","sechs","sieben","acht","neun"]; ["zwanzig","dreißig","vierzig","fünfzig","sechzig","siebzig","achtzig","neunzig"].forEach(z=>E.forEach(e=>w.add(e+"und"+z)));
+    return JSON.stringify([...w,"[unk]"]); }
   function hfBox(){ const c=$("#chf"); if(c) c.checked=V.hf; vMark(); }
 
   // ---------- Befehle verstehen ----------
@@ -1003,7 +1037,7 @@
       <p class="lead">Die Stimme für „Vorlesen“ im Kochmodus. Sie kommt von der Sprachausgabe dieses Geräts – hier wählst du die schönste aus.</p>
       <div class="panel" id="vpanel"></div>
       <h3 class="sec">🎤 Sprachsteuerung</h3>
-      <p class="lead">Tippe auf 🎤 neben der Suche oder im Kochmodus und sprich. Im Kochmodus hört „freihändig“ dauerhaft zu – beim Vorlesen macht es Pause.</p>
+      <p class="lead">Tippe auf 🎤 neben der Suche oder im Kochmodus und sprich. Im Kochmodus hört „freihändig“ dauerhaft zu – beim Vorlesen macht es Pause. In der App (ab 2.3) nutzt „freihändig“ ein eigenes Offline-Sprachpaket (einmalig ca. 45 MB): kein Piepen, kein ständiges An und Aus, auch ohne Internet.</p>
       <div class="panel"><b>Beispiele</b><ul class="vhelp"><li>„Öffne Chili con carne“ · „Suche Kürbis“ · „Rezepte mit Quark und Zwiebel“</li><li>„Timer 10 Minuten“ · „Timer starten“ (Zeit aus dem Schritt) · „Wie lange noch?“ · „Timer stopp“</li><li>Kochmodus: „weiter“ · „zurück“ · „wiederholen“ · „Zutaten“ · „alle Zutaten“ · „Schritt 3“ · „beenden“ · „Ruhe“</li></ul>
         <p class="hint" id="vstat" style="margin:10px 0 0"></p><div class="actions" style="margin-top:8px"><button class="btn prim mic" id="vtry">🎤 Ausprobieren</button></div></div>
       <h3 class="sec" style="margin-top:26px">💾 Backup</h3>
@@ -1019,7 +1053,7 @@
       </div>`;
     voicePanel();
     $("#vtry").onclick=micOnce; vMark();
-    const bk=vBackend(); $("#vstat").textContent = bk==="app"?"Spracherkennung über Android (offline möglich, wenn das deutsche Offline-Sprachpaket von Google geladen ist).":bk==="dict"?"Spracherkennung über Claude.":bk==="web"?"Spracherkennung über den Browser (braucht Internet).":vMsg("none").t;
+    const bk=vBackend(); $("#vstat").textContent = (A()&&A().hfStatus?(A().hfStatus()==="ok"?"Freihändig-Sprachpaket ist installiert. ":"Freihändig-Sprachpaket wird beim ersten „freihändig“ geladen. "):"") + (bk==="app"?"Spracherkennung über Android (offline möglich, wenn das deutsche Offline-Sprachpaket von Google geladen ist).":bk==="dict"?"Spracherkennung über Claude.":bk==="web"?"Spracherkennung über den Browser (braucht Internet).":vMsg("none").t);
     const json=()=>JSON.stringify({app:"Jensis Kochrezepte",datum:new Date().toISOString(),daten:backupData()},null,1);
     const name="Kochbuch-Backup-"+new Date().toISOString().slice(0,10)+".json";
     $("#bdl").onclick=()=>{ const t=json();
@@ -1064,8 +1098,86 @@
     if(cb.checked) wakeOn();
   }
 
+  // ---------- Rezept einreichen (FEAT-10) ----------
+  // Freunde & Familie füllen ein Formular aus; „An Jens schicken“ öffnet das Teilen-Menü (WhatsApp, Mail …) mit Text und Foto.
+  // Kein Konto, kein Passwort, keine Zugangsdaten in der App. Name und Entwurf werden auf dem Gerät gemerkt.
+  const SUBF=["titel","kat","port","zut","zub","link","tipp"];
+  let subPic=null;
+  function shrinkPic(file){ return new Promise((res,rej)=>{ const url=URL.createObjectURL(file), img=new Image();
+    img.onload=()=>{ try{ const s=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight)), c=document.createElement("canvas");
+        c.width=Math.max(1,Math.round(img.naturalWidth*s)); c.height=Math.max(1,Math.round(img.naturalHeight*s));
+        const g=c.getContext("2d"); g.fillStyle="#fff"; g.fillRect(0,0,c.width,c.height); g.drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url);
+        c.toBlob(b=>b?res({blob:b,url:URL.createObjectURL(b)}):rej(new Error("toBlob")),"image/jpeg",0.85); }catch(e){ rej(e); } };
+    img.onerror=()=>{ URL.revokeObjectURL(url); rej(new Error("img")); }; img.src=url; }); }
+  function b64(blob){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(",")[1]||""); r.onerror=rej; r.readAsDataURL(blob); }); }
+  function dropPic(){ if(subPic){ try{ URL.revokeObjectURL(subPic.url); }catch(e){} } subPic=null; }
+  function showPic(){ const i=$("#s-prev"), x=$("#s-picx"); if(!i) return; i.hidden=x.hidden=!subPic; if(subPic) i.src=subPic.url; else i.removeAttribute("src"); }
+  function saveDraft(){ const d={}; SUBF.forEach(k=>{ const f=$("#s-"+k); if(f&&f.value.trim()) d[k]=f.value; }); jset("kb-sub-draft",d); }
+  function subVal(k){ const f=$("#s-"+k); return f?f.value.trim():""; }
+  function subText(){ const v=subVal, L=["🍳 Rezept für „Jensis Kochrezepte“","","Von: "+v("name"),"Rezept: "+v("titel")];
+    if(v("kat")) L.push("Kategorie: "+v("kat")); if(v("port")) L.push("Für: "+v("port"));
+    L.push("","Zutaten:",...v("zut").split(/\n+/).map(x=>x.trim().replace(/^[-–•*·]\s*/,"")).filter(Boolean).map(x=>"• "+x));
+    L.push("","Zubereitung:",v("zub"));
+    if(v("tipp")) L.push("","Tipps: "+v("tipp"));
+    if(v("link")) L.push("","Link: "+v("link"));
+    if(subPic) L.push("","📷 Foto ist angehängt.");
+    return L.join("\n"); }
+  async function sendSub(){ const v=subVal, msg=$("#s-msg");
+    const miss=[["name","deinen Namen"],["titel","den Namen des Rezepts"],["zut","die Zutaten"],["zub","die Zubereitung"]].filter(([k])=>!v(k));
+    if(miss.length){ const t=miss.map(m=>m[1]); msg.innerHTML="⚠️ Bitte noch "+esc(t.length>1?t.slice(0,-1).join(", ")+" und "+t[t.length-1]:t[0])+" eintragen."; $("#s-"+miss[0][0]).focus(); return; }
+    store("kb-sub-name",v("name"));
+    const txt=subText(), subj="Rezept für Jensis Kochrezepte: "+v("titel");
+    const fname=(v("titel").replace(/[^0-9A-Za-zÄÖÜäöüß -]/g,"").trim().replace(/\s+/g,"-")||"Rezept")+".jpg";
+    const ok="✓ Teilen-Menü ist offen – wähle Jens in WhatsApp oder Mail und schick es ab. Danke! 💙";
+    try{
+      if(A()){
+        if(subPic&&A().shareFile){ A().shareFile(fname,await b64(subPic.blob),"image/jpeg",subj,txt); msg.innerHTML=ok; return; }
+        if(A().share){ A().share(subj,txt); msg.innerHTML=subPic?"✓ Text geteilt. Diese App-Version kann das Foto noch nicht mitschicken – bitte in WhatsApp extra anhängen (ab App 2.3 geht es direkt).":ok; return; } }
+      if(navigator.share){
+        const file=subPic?new File([subPic.blob],fname,{type:"image/jpeg"}):null;
+        if(file&&navigator.canShare&&navigator.canShare({files:[file]})){ try{ await navigator.clipboard.writeText(txt); }catch(e){}
+          await navigator.share({files:[file],title:subj,text:txt}); msg.innerHTML=ok+"<br>Falls der Text in WhatsApp fehlt: Er ist auch kopiert – einfach einfügen."; return; }
+        await navigator.share({title:subj,text:txt}); msg.innerHTML=subPic?"✓ Text geteilt – das Foto bitte extra anhängen.":ok; return; }
+    }catch(e){ if(e&&e.name==="AbortError"){ msg.textContent="Teilen abgebrochen – dein Entwurf bleibt gespeichert."; return; } }
+    await copyText(txt,null); msg.innerHTML="📋 Teilen geht hier nicht – der Text ist <b>kopiert</b>. Einfach in WhatsApp oder eine Mail an Jens einfügen"+(subPic?" und das Foto extra anhängen":"")+"."; }
+  function pageSubmit(){
+    const el=$("#einreichen"), d=jget("kb-sub-draft",{});
+    el.innerHTML=`<h2>➕ Rezept einreichen</h2>
+      <p class="lead">Du hast ein Lieblingsrezept? Trag es hier ein und schick es an Jens. Er nimmt es ins Kochbuch auf – dann bekommen es alle automatisch, auch in der App.</p>
+      <form class="panel sform" id="sform" novalidate>
+        <label class="f" for="s-name">Dein Name <span class="req">*</span> <small>– erscheint als „👪 Rezept von …“ (für alle sichtbar)</small></label>
+        <input type="text" id="s-name" maxlength="40" autocomplete="given-name" placeholder="z. B. Schwesterchen" value="${esc(store("kb-sub-name")||"")}">
+        <label class="f" for="s-titel">Name des Rezepts <span class="req">*</span></label>
+        <input type="text" id="s-titel" maxlength="80" placeholder="z. B. Omas Apfelkuchen">
+        <div class="row2"><div><label class="f" for="s-kat">Kategorie</label><select id="s-kat"><option value="">– bitte wählen –</option>${KATS.map(k=>`<option>${esc(k)}</option>`).join("")}</select></div>
+          <div><label class="f" for="s-port">Für wie viele?</label><input type="text" id="s-port" maxlength="40" placeholder="z. B. 4 Portionen, 1 Blech"></div></div>
+        <label class="f" for="s-zut">Zutaten <span class="req">*</span> <small>– eine pro Zeile, mit Menge</small></label>
+        <textarea id="s-zut" placeholder="250 g Mehl&#10;2 Eier&#10;1 Prise Salz"></textarea>
+        <label class="f" for="s-zub">Zubereitung <span class="req">*</span> <small>– gern mit Temperatur und Zeiten</small></label>
+        <textarea id="s-zub" style="min-height:160px" placeholder="1. Backofen auf 180 °C Ober-/Unterhitze vorheizen.&#10;2. …"></textarea>
+        <label class="f" for="s-link">Link <small>(optional, z. B. Instagram, YouTube, Chefkoch)</small></label>
+        <input type="url" id="s-link" inputmode="url" placeholder="https://…">
+        <label class="f" for="s-tipp">Tipps / Anmerkungen <small>(optional)</small></label>
+        <textarea id="s-tipp" style="min-height:70px" placeholder="z. B. Schmeckt am nächsten Tag noch besser."></textarea>
+        <label class="f">Foto vom Essen <small>(optional – am liebsten ein eigenes)</small></label>
+        <div class="pic"><label class="btn">📷 Foto wählen<input type="file" id="s-pic" accept="image/*" hidden></label><img id="s-prev" alt="Foto-Vorschau" hidden><button type="button" class="btn small" id="s-picx" hidden>✕ Foto entfernen</button></div>
+        <div class="actions" style="margin-top:20px"><button type="submit" class="btn prim" id="s-send">📤 An Jens schicken</button><button type="button" class="btn" id="s-clear">🧹 Formular leeren</button></div>
+        <div class="msg" id="s-msg" role="status"></div>
+      </form>
+      <p class="hint">Beim Abschicken öffnet sich das Teilen-Menü deines Handys – wähle WhatsApp, Mail o. Ä. und schick es an Jens. Kein Konto, kein Passwort nötig. Dein Entwurf bleibt gespeichert, bis du das Formular leerst.</p>`;
+    SUBF.forEach(k=>{ const f=$("#s-"+k); if(d[k]!=null) f.value=d[k]; f.addEventListener("input",saveDraft); f.addEventListener("change",saveDraft); });
+    $("#s-name").addEventListener("input",()=>store("kb-sub-name",$("#s-name").value.trim()));
+    showPic();
+    $("#s-pic").onchange=async e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=""; if(!f) return; const msg=$("#s-msg"); msg.textContent="Foto wird vorbereitet …";
+      try{ const p=await shrinkPic(f); dropPic(); subPic=p; msg.textContent=""; }catch(err){ msg.textContent="⚠️ Das Foto ließ sich nicht öffnen – bitte ein anderes wählen (JPG oder PNG)."; } showPic(); };
+    $("#s-picx").onclick=()=>{ dropPic(); showPic(); };
+    const clr=$("#s-clear"); clr.onclick=()=>{ if(!clr.dataset.sure){ clr.dataset.sure="1"; clr.textContent="Wirklich leeren?"; setTimeout(()=>{ delete clr.dataset.sure; clr.textContent="🧹 Formular leeren"; },3000); return; }
+      store("kb-sub-draft",null); dropPic(); pageSubmit(); $("#s-msg").textContent="Formular geleert – dein Name bleibt gemerkt."; };
+    $("#sform").onsubmit=e=>{ e.preventDefault(); sendSub(); };
+  }
+
   // ---------- Navigation ----------
-  const PAGES={einkauf:pageCart,woche:pageWeek,daten:pageData};
+  const PAGES={einkauf:pageCart,woche:pageWeek,einreichen:pageSubmit,daten:pageData};
   function route(){
     const id=decodeURIComponent(location.hash.slice(1));
     const r=byId(id), pg=PAGES[id]?id:null;
