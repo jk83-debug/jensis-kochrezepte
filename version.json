@@ -1,0 +1,27 @@
+{
+ "stand": 1,
+ "datum": "2026-11-26 19:00",
+ "minApp": 13,
+ "dateien": {
+  "index.html": "503c4d379c6d770f45e51ef21d7d001d87b7037e18cb491086e4c11d023ce67f",
+  "rezepte.js": "badd325602270cc707874150f3a14e77f504171ac65ed408b6e336309d4dd6dc",
+  "daten.js": "e7961ecf438784ce77babcfd15c7ccaea1776868fe2820bf0e297e2b291e7278",
+  "bilder/asia-bratnudeln.jpg": "627f47dc69a66e5408d52f184f57aaf8f0e222263e2564f7cf11e640b9b2368d",
+  "bilder/asia-glasnudelsalat.jpg": "78fa295e036dc0473e5400fa9869c37ce5c7fc21af9914acf76a33c8cef55c15",
+  "bilder/cheeseburger-kastenbrot.jpg": "3789784ece5bae008c5c30eebff8a64ea50f1ce29dbac10b4caeebb0e311e710",
+  "bilder/chili-con-carne.jpg": "5e780cff23ffee79ebf987e1d7f97f9f3fe0bfe5a786c75e611fd22c71c3aaed",
+  "bilder/dinkel-quarkbroetchen.jpg": "2eace41f972d916c1c8de1b7ee1e55d82a3205e4f5b77da38b1b51e6e1dc7c48",
+  "bilder/fitness-pizza-skyr.jpg": "990fdfe8defeeb869232a4080f5eff819e10ef32b86b0515c93ce45a6698193f",
+  "bilder/frikadellen.jpg": "fad507923528318ea5dc0b6a32c5158d5b776ef245fe92f4e247c82fcdc8505d",
+  "bilder/haferflocken-quark-broetchen.jpg": "a9ef7076c449048bf642f353075141e2b95ad314b92414ef6daf64b22c134334",
+  "bilder/huehnersuppe.jpg": "56b611a7d45a4623ebbceba99cfaa592b98cbc18f55536f21d8e720e26a0514d",
+  "bilder/karottenlasagne.jpg": "183ba55244e4699fabf69deb2bcb89f5a7618b76b4bcb99a106469b484000330",
+  "bilder/kuerbis-flammkuchen-quark-skyr.jpg": "8358e2379f72c8e0a6186f3f558087b0e45de8692ec543607358ec91347df1b5",
+  "bilder/langos-heissluftfritteuse.jpg": "6385c4b62c06dc5dd278fd4bbc2e1ba7181772319e57472b41a9e3de3095c9c6",
+  "bilder/ofen-kuerbissuppe.jpg": "9f5f6bd1607687c719afd6e0ea05d9b4e0d5719186bc50c737ba89c49a9c0a0c",
+  "bilder/one-pot-haehnchen-pasta.jpg": "2e152b7fe25df8193e2240e248e57ec3db313aea42d328117357b188506b2fc0",
+  "bilder/pfannkuchen.jpg": "800b97b2e8676c7ea1e67c7fb974b68b4c595d8017e82dddfbfd356ba75bb709",
+  "bilder/weisskohl-hackfleisch-pfanne.jpg": "e00754ec1a72edb59becb0342ca24cb4a9e7ff317eb6eb05997a265d6d9fa633",
+  "bilder/zwiebel-kaese-brot.jpg": "4b6a9f394d998e0ff9c3ed305b16f521c73863eb67d0b594dd8cd67c602e25da"
+ }
+}
