@@ -1086,10 +1086,29 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   // ---------- Backup (IDEA-12) ----------
   function backupData(){ const d={}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.startsWith("kb-")&&k!=="kb-timers") d[k]=localStorage.getItem(k); } }catch(e){} return d; }
+  // BUG-04: Kochbuch-Stand anzeigen, ab App 2.5 auf Knopfdruck nach neuen Rezepten suchen
+  function updPanel(){ const el=$("#upanel"); if(!el) return; let st="?", ver=""; try{ st=A().contentStand(); }catch(e){} try{ if(A().appVersion) ver=A().appVersion(); }catch(e){}
+    const can=!!A().checkUpdate;
+    el.innerHTML=`<p style="margin-top:0">Kochbuch-Stand <b>${esc(st)}</b>${ver?` · App-Version <b>${esc(ver)}</b>`:""}</p>`+
+      (can?`<p class="hint" style="margin:0 0 8px">Die App schaut beim Start und beim Zurückholen (höchstens alle 10 Minuten) nach. Hier geht es sofort:</p><div class="actions" style="margin:0"><button class="btn prim" id="ucheck">🔄 Nach neuen Rezepten suchen</button></div><div class="msg" id="umsg"></div>`
+          :`<p class="hint" style="margin:0">Diese App-Version schaut nur beim Neustart nach. Zum Aktualisieren die App ganz schließen (in der Übersicht der offenen Apps wegwischen) und mit Internet neu öffnen – oder die neue App 2.5 bei Jens holen, die auch beim Zurückholen nachschaut und hier einen Knopf dafür hat.</p>`);
+    if(can) $("#ucheck").onclick=()=>{ const b=$("#ucheck"); b.disabled=true; b.textContent="⏳ Suche …"; $("#umsg").textContent=""; try{ A().checkUpdate(); }catch(e){ b.disabled=false; b.textContent="🔄 Nach neuen Rezepten suchen"; } }; }
+  // Antwort der App auf checkUpdate(): r>0 neuer Stand geladen · 0 aktuell · -1 keine Verbindung · -2 App zu alt
+  window.kbUpdateResult=function(o){ o=o||{}; const r=+o.r, m=$("#umsg"), b=$("#ucheck");
+    const say=t=>{ if(m) m.textContent=t; else vToast(esc(t),6000); };
+    if(b){ b.disabled=false; b.textContent="🔄 Nach neuen Rezepten suchen"; }
+    if(r>0){ say("✓ Neuer Stand "+(o.stand||"")+" geladen – das Kochbuch startet neu …"); if(b) b.disabled=true; setTimeout(()=>location.reload(),1200); return true; }
+    if(r===0) say("✓ Alles aktuell (Stand "+(o.stand||"?")+").");
+    else if(r===-2) say("⚠️ Für den neuen Stand brauchst du eine neuere App – bitte bei Jens holen.");
+    else say("⚠️ Keine Verbindung – bitte Internet prüfen und nochmal versuchen.");
+    return true; };
   function pageData(){
     const d=backupData(), n=Object.keys(d).length, el=$("#daten");
     const notes=Object.keys(d).filter(k=>k.startsWith("kb-note-")).length;
     el.innerHTML=`<h2>⚙️ Einstellungen</h2>
+      ${A()&&A().contentStand?`<h3 class="sec">🔄 Kochbuch-Stand</h3>
+      <p class="lead">Neue Rezepte und Funktionen holt die App selbst aus dem Internet – ganz ohne neue App.</p>
+      <div class="panel" id="upanel"></div>`:""}
       <h3 class="sec">🔊 Vorlesestimme</h3>
       <p class="lead">Die Stimme für „Vorlesen“ im Kochmodus. Sie kommt von der Sprachausgabe dieses Geräts – hier wählst du die schönste aus.</p>
       <div class="panel" id="vpanel"></div>
@@ -1108,6 +1127,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         <div class="actions" style="margin-top:8px"><button class="btn ok" id="bin">Eingefügten Text einspielen</button></div>
         <div class="msg" id="bmsg"></div>
       </div>`;
+    updPanel();
     voicePanel();
     $("#vtry").onclick=micOnce; vMark();
     const bk=vBackend(); $("#vstat").textContent = (A()&&A().hfStatus?(A().hfStatus()==="ok"?"Freihändig-Sprachpaket ist installiert. ":"Freihändig-Sprachpaket wird beim ersten „freihändig“ geladen. "):"") + (bk==="app"?"Spracherkennung über Android (offline möglich, wenn das deutsche Offline-Sprachpaket von Google geladen ist).":bk==="dict"?"Spracherkennung über Claude.":bk==="web"?"Spracherkennung über den Browser (braucht Internet).":vMsg("none").t);
