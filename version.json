@@ -1,11 +1,11 @@
 {
- "stand": 6,
- "datum": "2026-11-30 21:39",
+ "stand": 7,
+ "datum": "2026-11-30 22:15",
  "minApp": 13,
  "dateien": {
   "index.html": "417bfe23e6cc250e87214e275afc404cb4f605d43103efd3632eae5542a8ffbb",
-  "rezepte.js": "6b13d6f42c8ea4849a04cf9a7fb343c3e2da16f201ce61fd24cc0ab7060e148f",
-  "daten.js": "bc71e9bd9a5b047c0df6e270353cf306a4b5fb71925b30cdaf260ef638ead9b8",
+  "rezepte.js": "f318ce700320e8db269f0918648c283db0a953838ae0fd2d461d827806040f5c",
+  "daten.js": "de1191a5a12c63a5e35a8b80cfd13512c46d09a99ce6266b9a2675e139b60877",
   "bilder/asia-bratnudeln.jpg": "627f47dc69a66e5408d52f184f57aaf8f0e222263e2564f7cf11e640b9b2368d",
   "bilder/asia-glasnudelsalat.jpg": "78fa295e036dc0473e5400fa9869c37ce5c7fc21af9914acf76a33c8cef55c15",
   "bilder/cheeseburger-kastenbrot.jpg": "3789784ece5bae008c5c30eebff8a64ea50f1ce29dbac10b4caeebb0e311e710",
@@ -19,10 +19,13 @@
   "bilder/karottenlasagne.jpg": "183ba55244e4699fabf69deb2bcb89f5a7618b76b4bcb99a106469b484000330",
   "bilder/kuerbis-flammkuchen-quark-skyr.jpg": "8358e2379f72c8e0a6186f3f558087b0e45de8692ec543607358ec91347df1b5",
   "bilder/langos-heissluftfritteuse.jpg": "6385c4b62c06dc5dd278fd4bbc2e1ba7181772319e57472b41a9e3de3095c9c6",
+  "bilder/mandel-marzipankuchen.jpg": "396ceaf802149f29c600e883813f75dda9a8f6fae91585ff047d1953d5437fef",
   "bilder/ofen-kuerbissuppe.jpg": "9f5f6bd1607687c719afd6e0ea05d9b4e0d5719186bc50c737ba89c49a9c0a0c",
   "bilder/one-pot-haehnchen-pasta.jpg": "2e152b7fe25df8193e2240e248e57ec3db313aea42d328117357b188506b2fc0",
   "bilder/pfannkuchen.jpg": "800b97b2e8676c7ea1e67c7fb974b68b4c595d8017e82dddfbfd356ba75bb709",
+  "bilder/schinken-kaese-blaetterteigrolle.jpg": "8372484bb4cf41763cba85173f6eae60832ab54a5c992b8b450113c7db04d13b",
   "bilder/spekulatius-blaetterteigstangen.jpg": "c2e0db306a47b1ec01ce016511bda00388e07928760a2b1e5577df2f37458143",
+  "bilder/waldmeister-frischkaese-torte.jpg": "7206f9e6b2859ef9ee5a501856a490456fc517e8e5a15d3f952c8789c01b680e",
   "bilder/weisskohl-hackfleisch-pfanne.jpg": "e00754ec1a72edb59becb0342ca24cb4a9e7ff317eb6eb05997a265d6d9fa633",
   "bilder/zwiebel-kaese-brot.jpg": "4b6a9f394d998e0ff9c3ed305b16f521c73863eb67d0b594dd8cd67c602e25da"
  }

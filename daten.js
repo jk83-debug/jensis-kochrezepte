@@ -34,6 +34,7 @@ window.ZUTATEN = [
   {k:["brötchen"], n:[270,9,52,2], abt:"Brot & Backwaren", st:50},
   {k:["protein-wrap","wrap","tortilla"], n:[280,20,30,7], abt:"Brot & Backwaren", st:40},
   {k:["paniermehl","semmelbrösel"], n:[350,10,72,2], abt:"Brot & Backwaren", el:10},
+  {k:["löffelbiskuit"], n:[390,8,80,4], abt:"Brot & Backwaren", st:6},
 
   // Fleisch & Wurst
   {k:["hähnchenbrust","hähnchenfilet","putenbrust"], n:[105,23,0,1.2], abt:"Fleisch & Wurst"},
@@ -47,6 +48,10 @@ window.ZUTATEN = [
   // Kühlregal
   {k:["pizzateig"], n:[270,7,46,6], abt:"Kühlregal", dose:400},
   {k:["blätterteig"], n:[390,6,38,23], abt:"Kühlregal"},
+  {k:["hafer-kochcreme","kochcreme","hafercuisine"], n:[150,1,9,12], abt:"Kühlregal"},
+  {k:["haferdrink","hafermilch"], n:[45,0.5,7,1.5], abt:"Kühlregal"},
+  {k:["tofu"], n:[125,13,2,7], abt:"Kühlregal"},
+  {k:["margarine","butteralternative"], n:[720,0.2,0.5,80], abt:"Kühlregal", el:12},
   {k:["quark"], n:[67,12,4,0.3], abt:"Kühlregal", el:15},
   {k:["skyr"], n:[63,11,4,0.2], abt:"Kühlregal", el:15},
   {k:["joghurt"], n:[37,4,5,0.1], abt:"Kühlregal", el:15},
@@ -69,6 +74,11 @@ window.ZUTATEN = [
   {k:["mehl"], n:[340,11,70,1.5], abt:"Trockenwaren", el:10, becher:120},
   {k:["haferflocken"], n:[370,13.5,59,7], abt:"Trockenwaren", el:10},
   {k:["backpulver","natron"], n:[0,0,0,0], abt:"Trockenwaren", pck:15},
+  {k:["götterspeise","wackelpudding"], n:[330,60,20,0], abt:"Trockenwaren", pck:13},
+  {k:["puddingpulver"], n:[350,0.3,85,0.1], abt:"Trockenwaren", pck:37},
+  {k:["speisestärke","stärke"], n:[350,0.4,86,0.1], abt:"Trockenwaren", el:10},
+  {k:["marzipan"], n:[490,8,45,30], abt:"Trockenwaren"},
+  {k:["mandel"], n:[600,24,6,52], abt:"Trockenwaren", el:7},
   {k:["zucker"], n:[400,0,100,0], abt:"Trockenwaren", el:12, tl:4},
   {k:["honig"], n:[304,0.3,82,0], abt:"Trockenwaren", el:20, tl:7},
   {k:["glasnudeln"], n:[350,0.2,85,0.1], abt:"Trockenwaren"},
@@ -135,5 +145,11 @@ window.ERSATZ = [
   {k:["worcestersoße"], t:"1 Spritzer Sojasoße mit etwas Essig – gibt eine ähnlich würzige Note."},
   {k:["protein-wrap"], t:"Normaler Weizen-Wrap 1:1 (weniger Eiweiß) oder 2 Scheiben Vollkorntoast."},
   {k:["spekulatiuscreme"], t:"Nuss-Nougat-Creme 1:1 – anderer Geschmack, aber genauso cremig."},
+  {k:["löffelbiskuit"], t:"Butterkekse 1:1 – dann zerbröseln und mit ca. 80 g geschmolzener Butter als Boden andrücken."},
+  {k:["götterspeise"], t:"Vegane Götterspeise mit Agar-Agar (Packungsangabe beachten, muss kurz kochen) – dann ist das Rezept vegetarisch."},
+  {k:["margarine","butteralternative"], t:"Butter 1:1 – dann ist das Rezept nicht mehr vegan."},
+  {k:["haferdrink"], t:"Milch, Soja- oder Mandeldrink 1:1."},
+  {k:["kochcreme"], t:"Sahne oder Soja-Kochcreme 1:1."},
+  {k:["tofu"], t:"60 g Seidentofu oder 50 g Sojajoghurt – sorgt genauso für Saftigkeit."},
   {k:["mais\\b"], t:"Erbsen oder gewürfelte Paprika in gleicher Menge."}
 ];

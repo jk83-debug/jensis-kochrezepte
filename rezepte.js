@@ -771,5 +771,138 @@ window.REZEPTE = [
       "Die Creme lässt sich leichter verstreichen, wenn sie kurz im warmen Wasserbad stand.",
       "Am besten am selben Tag essen, dann sind sie am knusprigsten."
     ]
+  },
+  {
+    id: "waldmeister-frischkaese-torte",
+    tags: [],
+    titel: "Waldmeister-Frischkäse-Torte ohne Backen",
+    kategorie: "Kuchen & Gebäck",
+    beschreibung: "Frische, cremige Kühlschranktorte mit Löffelbiskuit-Boden, hellgrüner Frischkäse-Sahne-Creme und glänzendem Waldmeister-Spiegel – ganz ohne Backofen.",
+    bild: "bilder/waldmeister-frischkaese-torte.jpg",
+    hinzugefuegt: "2026-11-30",
+    portionen: 12,
+    portionEinheit: "Stücke",
+    arbeitszeit: "25 Min.",
+    kochzeit: "ca. 5 Min. + mind. 5 Std. Kühlzeit",
+    zutaten: [
+      { gruppe: "Für den Boden" },
+      { menge: 200, einheit: "g", name: "Löffelbiskuits" },
+      { gruppe: "Für die Creme" },
+      { menge: 1, einheit: "Päckchen", name: "Waldmeister-Götterspeise (Pulver, für die Creme)" },
+      { menge: 250, einheit: "ml", name: "Wasser für die Creme" },
+      { menge: 300, einheit: "g", name: "Frischkäse" },
+      { menge: 100, einheit: "g", name: "Puderzucker" },
+      { menge: 400, einheit: "g", name: "Schlagsahne (2 Becher)" },
+      { gruppe: "Für den Spiegel" },
+      { menge: 1, einheit: "Päckchen", name: "Waldmeister-Götterspeise (Pulver, für den Spiegel)" },
+      { menge: 500, einheit: "ml", name: "Wasser für den Spiegel" }
+    ],
+    schritte: [
+      { titel: "Boden legen", text: "Den Boden einer Springform (26 cm) mit Backpapier auslegen und den Rand einsetzen. Die Löffelbiskuits dicht nebeneinander auf den Boden legen, Lücken mit Bruchstücken füllen." },
+      { titel: "Götterspeise für die Creme", text: "Ein Päckchen Götterspeise-Pulver mit 250 ml Wasser in einem kleinen Topf verrühren, etwa 5 Minuten quellen lassen und dann unter Rühren erhitzen, bis sich alles gelöst hat (nicht kochen). Etwa 15 Minuten abkühlen lassen – sie soll lauwarm und noch flüssig sein." },
+      { titel: "Creme rühren", text: "Frischkäse und Puderzucker glatt rühren. Die abgekühlte Götterspeise nach und nach unterrühren." },
+      { titel: "Sahne unterheben", text: "Die Sahne steif schlagen und vorsichtig unter die Frischkäsemasse heben. Die Creme auf den Biskuitboden streichen und glatt streichen." },
+      { titel: "Anziehen lassen", text: "Die Torte etwa 1 Stunde kühlen, bis die Creme fest ist." },
+      { titel: "Spiegel gießen", text: "Das zweite Päckchen Götterspeise mit 500 ml Wasser genauso zubereiten und etwa 20 Minuten abkühlen lassen, bis es nur noch lauwarm ist. Vorsichtig über einen Esslöffel auf die feste Creme gießen, damit sie nicht aufreißt." },
+      { titel: "Kühlen", text: "Die Torte mindestens 4 Stunden, am besten über Nacht, in den Kühlschrank stellen. Vor dem Servieren mit einem Messer am Rand entlangfahren und den Ring lösen." }
+    ],
+    tipps: [
+      "Je länger die Torte kühlt, desto sauberer lassen sich die Stücke schneiden – Messer vorher in heißes Wasser tauchen.",
+      "Wer es weniger süß mag, nimmt nur 70–80 g Puderzucker.",
+      "Götterspeise enthält meist Gelatine. Mit veganer Götterspeise (auf Agar-Agar-Basis) wird die Torte vegetarisch – dann die Packungsangaben beachten, Agar-Agar muss kurz kochen.",
+      "Schön dekoriert mit Sahnetupfen und ein paar Minzblättern."
+    ]
+  },
+  {
+    id: "schinken-kaese-blaetterteigrolle",
+    tags: ["ofen"],
+    titel: "Schinken-Käse-Blätterteigrolle",
+    kategorie: "Hauptgerichte",
+    beschreibung: "Knusprige Blätterteigrolle mit Kräuter-Frischkäse, Kochschinken und viel geschmolzenem Käse – in 10 Minuten vorbereitet.",
+    bild: "bilder/schinken-kaese-blaetterteigrolle.jpg",
+    hinzugefuegt: "2026-11-30",
+    portionen: 4,
+    portionEinheit: "Portionen",
+    arbeitszeit: "10 Min.",
+    backzeit: "ca. 25 Min.",
+    ofen: "200 °C Ober-/Unterhitze",
+    zutaten: [
+      { menge: 1, einheit: "Rolle", name: "Blätterteig (Kühlregal, ca. 275 g)" },
+      { menge: 150, einheit: "g", name: "Frischkäse" },
+      { menge: 2, einheit: "EL", name: "gehackte Petersilie" },
+      { menge: null, einheit: "nach Geschmack", name: "Salz und Pfeffer" },
+      { menge: 200, einheit: "g", name: "Kochschinken in Scheiben" },
+      { menge: 150, einheit: "g", name: "geriebener Käse" },
+      { menge: 1, einheit: "", name: "Ei (zum Bestreichen)" }
+    ],
+    schritte: [
+      { titel: "Vorbereiten", text: "Den Backofen auf 200 °C Ober-/Unterhitze vorheizen. Den Blätterteig mit dem Backpapier auf einem Blech ausrollen." },
+      { titel: "Frischkäse bestreichen", text: "Frischkäse mit der Petersilie verrühren und mit Salz und Pfeffer würzen. Gleichmäßig auf den Teig streichen, dabei rundum etwa 2 cm Rand frei lassen." },
+      { titel: "Belegen", text: "Die Schinkenscheiben leicht überlappend darauflegen und den geriebenen Käse darüberstreuen." },
+      { titel: "Aufrollen", text: "Den Teig von der langen Seite her fest aufrollen, die Enden etwas andrücken und die Rolle mit der Naht nach unten auf das Backpapier legen." },
+      { titel: "Bestreichen und einritzen", text: "Das Ei verquirlen und die Rolle damit bestreichen. Die Oberfläche mit einem scharfen Messer mehrmals schräg einritzen." },
+      { titel: "Backen", text: "Im heißen Ofen etwa 25 Minuten goldbraun backen." },
+      { titel: "Ruhen lassen", text: "Die Rolle etwa 5 Minuten ruhen lassen, dann in dicke Scheiben schneiden." }
+    ],
+    tipps: [
+      "Als Fingerfood für Partys in dünnere Scheiben schneiden – reicht dann für etwa 8 Personen.",
+      "Dazu passt ein grüner Salat.",
+      "Lecker auch mit ein paar Champignonscheiben oder etwas Spinat in der Füllung."
+    ]
+  },
+  {
+    id: "mandel-marzipankuchen",
+    tags: ["ofen", "vegetarisch"],
+    titel: "Mandel-Marzipankuchen",
+    kategorie: "Kuchen & Gebäck",
+    beschreibung: "Saftiger Marzipan-Kastenkuchen mit einer Schicht Mandelcreme in der Mitte und knusprigen Mandelblättchen obendrauf – komplett vegan.",
+    bild: "bilder/mandel-marzipankuchen.jpg",
+    hinzugefuegt: "2026-11-30",
+    portionen: 14,
+    portionEinheit: "Stücke",
+    arbeitszeit: "35 Min.",
+    backzeit: "45 Min. + Abkühlzeit",
+    ofen: "180 °C Ober-/Unterhitze",
+    zutaten: [
+      { gruppe: "Für die Mandelcreme" },
+      { menge: 120, einheit: "ml", name: "Hafer-Kochcreme" },
+      { menge: 15, einheit: "g", name: "Vanillepuddingpulver" },
+      { menge: 80, einheit: "g", name: "Zucker für die Creme" },
+      { menge: 50, einheit: "g", name: "Margarine (vegane Butteralternative) für die Creme" },
+      { menge: 100, einheit: "g", name: "Mandeln, blanchiert und gemahlen" },
+      { menge: null, einheit: "2 Tropfen", name: "Bittermandelöl" },
+      { gruppe: "Für den Teig" },
+      { menge: 250, einheit: "g", name: "Weizenmehl Type 550" },
+      { menge: 140, einheit: "g", name: "Zucker für den Teig" },
+      { menge: 30, einheit: "g", name: "Speisestärke" },
+      { menge: 0.75, einheit: "Päckchen", name: "Backpulver" },
+      { menge: 100, einheit: "g", name: "Marzipanrohmasse" },
+      { menge: 60, einheit: "g", name: "fester Naturtofu" },
+      { menge: 300, einheit: "ml", name: "Haferdrink" },
+      { menge: 20, einheit: "g", name: "Margarine (vegane Butteralternative) für den Teig" },
+      { menge: 50, einheit: "ml", name: "Pflanzenöl" },
+      { menge: 1, einheit: "EL", name: "Apfelessig" },
+      { gruppe: "Zum Bestreuen" },
+      { menge: 50, einheit: "g", name: "Mandelblättchen" },
+      { menge: null, einheit: "etwas", name: "Margarine oder Backpapier für die Form" }
+    ],
+    schritte: [
+      { titel: "Pudding anrühren", text: "Für die Mandelcreme 2 EL Hafer-Kochcreme mit dem Puddingpulver und dem Zucker für die Creme in einer kleinen Schüssel mit dem Schneebesen klümpchenfrei verrühren." },
+      { titel: "Pudding kochen", text: "Die übrige Kochcreme (ca. 100 ml) in einem kleinen Topf bei mittlerer Hitze aufkochen. Das Angerührte einrühren und bei milder Hitze unter Rühren etwa 3 Minuten köcheln lassen, bis die Masse dick wird. In eine Schüssel füllen und unter gelegentlichem Rühren abkühlen lassen." },
+      { titel: "Mandelcreme fertig machen", text: "Margarine für die Creme, gemahlene Mandeln und Bittermandelöl unter den abgekühlten Pudding rühren. Die Creme in einen Spritzbeutel mit Lochtülle (ca. 10 mm) füllen und beiseitelegen." },
+      { titel: "Form und Ofen vorbereiten", text: "Eine Kastenform (ca. 24 × 10 cm) mit Backpapier auslegen oder einfetten. Den Backofen auf 180 °C Ober-/Unterhitze vorheizen." },
+      { titel: "Trockene Zutaten mischen", text: "Mehl, Zucker für den Teig, Speisestärke und Backpulver in einer Rührschüssel mischen." },
+      { titel: "Marzipan pürieren", text: "Marzipan und Tofu würfeln und zusammen mit dem Haferdrink in einem hohen Becher mit dem Pürierstab cremig pürieren." },
+      { titel: "Teig rühren", text: "Die Marzipanmischung, Margarine für den Teig, Öl und Essig zur Mehlmischung geben und mit dem Handrührgerät nur kurz zu einem glatten Teig verrühren." },
+      { titel: "Schichten", text: "Die Hälfte des Teigs in die Form füllen und glatt streichen. Die Hälfte der Mandelcreme daraufspritzen. Den restlichen Teig darauf verteilen, die übrige Creme daraufspritzen und glatt streichen. Mit den Mandelblättchen bestreuen." },
+      { titel: "Backen", text: "Auf dem Rost in der Ofenmitte etwa 45 Minuten goldbraun backen." },
+      { titel: "Auskühlen", text: "Den Kuchen in der Form auf einem Gitter vollständig auskühlen lassen, dann vorsichtig herauslösen und in Stücke schneiden." }
+    ],
+    tipps: [
+      "Stäbchenprobe machen: Bleibt kein Teig am Holzstäbchen hängen, ist der Kuchen fertig. Werden die Mandeln zu dunkel, die letzten 10 Minuten Alufolie darüberlegen.",
+      "Erst ganz auskühlen lassen – warm bricht der Kuchen leicht.",
+      "Ohne Spritzbeutel geht es auch: Die Creme mit zwei Teelöffeln in Klecksen verteilen und vorsichtig glatt streichen.",
+      "Wer nicht vegan backen muss, kann statt Kochcreme, Haferdrink und Margarine auch Sahne, Milch und Butter nehmen."
+    ]
   }
 ];
