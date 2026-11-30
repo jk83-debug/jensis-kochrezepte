@@ -18,6 +18,8 @@ window.ZUTATEN = [
   {k:["apfel\\b","äpfel"], n:[52,0.3,12,0.2], abt:"Obst & Gemüse", st:150},
   {k:["paprika\\b"], n:[31,1,6,0.3], abt:"Obst & Gemüse", st:150},
   {k:["cherrytomate"], n:[18,0.9,3,0.2], abt:"Obst & Gemüse"},
+  {k:["tomate\\b"], n:[18,0.9,3,0.2], abt:"Obst & Gemüse", st:100},
+  {k:["kopfsalat","blattsalat"], n:[13,1.2,1.1,0.2], abt:"Obst & Gemüse", st:10},
   {k:["tomaten oder anderes gemüse"], n:null, abt:"Obst & Gemüse"},
   {k:["spinat"], n:[23,2.9,1.5,0.4], abt:"Obst & Gemüse"},
   {k:["champignon","pilze"], n:[22,3,0.6,0.3], abt:"Obst & Gemüse"},
@@ -30,6 +32,7 @@ window.ZUTATEN = [
 
   // Brot & Backwaren
   {k:["brötchen"], n:[270,9,52,2], abt:"Brot & Backwaren", st:50},
+  {k:["protein-wrap","wrap","tortilla"], n:[280,20,30,7], abt:"Brot & Backwaren", st:40},
   {k:["paniermehl","semmelbrösel"], n:[350,10,72,2], abt:"Brot & Backwaren", el:10},
 
   // Fleisch & Wurst
@@ -42,7 +45,8 @@ window.ZUTATEN = [
   {k:["schinken"], n:[110,19,1,3.5], abt:"Fleisch & Wurst"},
 
   // Kühlregal
-  {k:["pizzateig","blätterteig"], n:[270,7,46,6], abt:"Kühlregal", dose:400},
+  {k:["pizzateig"], n:[270,7,46,6], abt:"Kühlregal", dose:400},
+  {k:["blätterteig"], n:[390,6,38,23], abt:"Kühlregal"},
   {k:["quark"], n:[67,12,4,0.3], abt:"Kühlregal", el:15},
   {k:["skyr"], n:[63,11,4,0.2], abt:"Kühlregal", el:15},
   {k:["joghurt"], n:[37,4,5,0.1], abt:"Kühlregal", el:15},
@@ -54,8 +58,9 @@ window.ZUTATEN = [
   {k:["milch\\b"], n:[64,3.4,4.8,3.5], abt:"Kühlregal", becher:200},
   {k:["butterschmalz"], n:[900,0,0,100], abt:"Kühlregal", el:12},
   {k:["butter\\b"], n:[740,0.7,0.6,83], abt:"Kühlregal", el:12},
+  {k:["eigelb"], n:[330,16,0.3,29], abt:"Kühlregal", st:18},
   {k:["\\bei\\b","\\beier\\b"], n:[140,12.5,0.7,10], abt:"Kühlregal", st:60},
-  {k:["fettarmer reibekäse"], n:[270,30,0,16], abt:"Kühlregal", becher:90},
+  {k:["fettarmer reibekäse","reibekäse light"], n:[270,30,0,16], abt:"Kühlregal", becher:90},
   {k:["grana padano","parmesan"], n:[390,33,0,28], abt:"Kühlregal", el:6},
   {k:["käse","mozzarella","gouda"], n:[350,25,0,27], abt:"Kühlregal", becher:90},
 
@@ -81,6 +86,8 @@ window.ZUTATEN = [
   {k:["sesam","kürbiskerne","sonnenblumenkerne","körner"], n:[570,20,10,49], abt:"Trockenwaren", el:8, tl:3},
   {k:["erdnüss","erdnuss"], n:[600,25,10,49], abt:"Trockenwaren"},
   {k:["zartbitterschokolade","schokolade"], n:[580,9,30,42], abt:"Trockenwaren", st:5},
+  {k:["spekulatiuscreme"], n:[580,3,57,38], abt:"Trockenwaren", el:20},
+  {k:["spekulatius"], n:[480,5,72,19], abt:"Trockenwaren", st:7},
   {k:["röstzwiebel"], n:[590,6,40,44], abt:"Trockenwaren", becher:60, el:5},
   {k:["ketchup"], n:[110,1.5,24,0.2], abt:"Trockenwaren", el:18, tl:6},
   {k:["worcestersoße","worcestersauce","worcester"], n:[100,1,20,0], abt:"Trockenwaren", el:15, tl:5, schuss:5},
@@ -123,8 +130,10 @@ window.ERSATZ = [
   {k:["backpulver"], t:"1 Päckchen = 15 g ≈ 3 gestrichene TL. Notfalls ½ TL Natron + 1 EL Zitronensaft je Päckchen."},
   {k:["mie-nudeln"], t:"Spaghetti oder Udon-Nudeln – nach Packung kochen."},
   {k:["reisessig"], t:"Milder Weißweinessig oder Apfelessig mit 1 Prise Zucker."},
-  {k:["fettarmer reibekäse"], t:"Normaler Reibekäse 1:1 (mehr Fett) oder light Mozzarella."},
+  {k:["fettarmer reibekäse","reibekäse light"], t:"Normaler Reibekäse 1:1 (mehr Fett) oder light Mozzarella."},
   {k:["pizzateig"], t:"Blätterteig aus dem Kühlregal 1:1 (knuspriger, etwas fettiger) oder selbst gemachter Pizzateig aus ca. 250 g Mehl."},
   {k:["worcestersoße"], t:"1 Spritzer Sojasoße mit etwas Essig – gibt eine ähnlich würzige Note."},
+  {k:["protein-wrap"], t:"Normaler Weizen-Wrap 1:1 (weniger Eiweiß) oder 2 Scheiben Vollkorntoast."},
+  {k:["spekulatiuscreme"], t:"Nuss-Nougat-Creme 1:1 – anderer Geschmack, aber genauso cremig."},
   {k:["mais\\b"], t:"Erbsen oder gewürfelte Paprika in gleicher Menge."}
 ];

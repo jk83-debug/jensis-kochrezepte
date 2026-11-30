@@ -700,5 +700,76 @@ window.REZEPTE = [
       "Wird der Deckel zu schnell dunkel, die Form in den letzten 10–15 Minuten mit Alufolie abdecken.",
       "Reste schmecken auch kalt oder kurz im Ofen bzw. in der Heißluftfritteuse aufgewärmt."
     ]
+  },
+  {
+    id: "high-protein-eier-wrap",
+    tags: ["pfanne-topf"],
+    titel: "Schnelles High-Protein-Sandwich (Eier-Wrap)",
+    kategorie: "Frühstück",
+    beschreibung: "Ein Protein-Wrap, direkt auf das Ei in der Pfanne gelegt und mit Käse, Putenbrust, Tomate und Salat gefüllt. In 10 Minuten fertig, macht lange satt und schmeckt warm wie kalt.",
+    bild: "bilder/high-protein-eier-wrap.jpg",
+    hinzugefuegt: "2026-11-30",
+    portionen: 1,
+    portionEinheit: "Portion",
+    arbeitszeit: "5 Min.",
+    kochzeit: "ca. 5 Min.",
+    zutaten: [
+      { menge: 1, einheit: "", name: "Protein-Wrap (ca. 40 g)" },
+      { menge: 2, einheit: "", name: "Eier" },
+      { menge: 40, einheit: "g", name: "Reibekäse light" },
+      { menge: 50, einheit: "g", name: "Putenbrust-Aufschnitt" },
+      { menge: 1, einheit: "", name: "Tomate" },
+      { menge: 2, einheit: "", name: "Kopfsalatblätter" },
+      { menge: 1, einheit: "Prise", name: "Salz" },
+      { menge: null, einheit: "nach Geschmack", name: "Pfeffer und italienische Kräuter (z. B. Oregano, Basilikum)" },
+      { menge: null, einheit: "etwas", name: "Öl oder Ölspray für die Pfanne" }
+    ],
+    schritte: [
+      { titel: "Belag vorbereiten", text: "Die Tomate in Scheiben schneiden, die Salatblätter waschen und trocken tupfen." },
+      { titel: "Eier würzen", text: "Die Eier in einer Schüssel verquirlen und mit Salz, Pfeffer und den Kräutern würzen." },
+      { titel: "Ei stocken lassen", text: "Eine beschichtete Pfanne bei mittlerer Hitze mit wenig Öl oder Ölspray erhitzen. Die Eimasse hineingeben und den Wrap sofort auf das noch flüssige Ei legen, damit er daran festklebt. Etwa 2 Minuten stocken lassen." },
+      { titel: "Wenden und Käse darauf", text: "Wenn das Ei fest ist, alles zusammen wenden, sodass die Eiseite oben liegt. Den Käse darauf verteilen und etwa 1 Minute schmelzen lassen." },
+      { titel: "Belegen und zuklappen", text: "Den Wrap auf einen Teller geben und kurz abkühlen lassen. Eine Hälfte mit Putenbrust, Tomate und Salat belegen, die andere Hälfte darüberklappen und halbieren." }
+    ],
+    tipps: [
+      "Statt Wrap gehen auch 2 Scheiben Vollkorntoast.",
+      "Schmeckt warm oder kalt – gut eingewickelt ein idealer Snack für unterwegs.",
+      "Dazu passen Gurkenscheiben, Cherrytomaten und ein Klecks körniger Frischkäse.",
+      "Vegetarisch wird es, wenn du die Putenbrust weglässt oder durch Gurke ersetzt."
+    ]
+  },
+  {
+    id: "spekulatius-blaetterteigstangen",
+    tags: ["ofen", "vegetarisch"],
+    titel: "Spekulatius-Blätterteigstangen",
+    kategorie: "Kuchen & Gebäck",
+    beschreibung: "Knusprige Blätterteig-Twists mit Spekulatiuscreme und zerbröselten Keksen gefüllt – schnell gemacht und perfekt für die Adventszeit.",
+    bild: "bilder/spekulatius-blaetterteigstangen.jpg",
+    hinzugefuegt: "2026-11-30",
+    portionen: 16,
+    portionEinheit: "Stangen",
+    arbeitszeit: "15 Min.",
+    backzeit: "ca. 20 Min.",
+    ofen: "180 °C Ober-/Unterhitze",
+    zutaten: [
+      { menge: 2, einheit: "Rollen", name: "Blätterteig (Kühlregal, je ca. 275 g)" },
+      { menge: 120, einheit: "g", name: "Spekulatiuscreme für die Füllung" },
+      { menge: 100, einheit: "g", name: "Spekulatiuskekse (z. B. Lotus)" },
+      { menge: 1, einheit: "", name: "Eigelb" },
+      { menge: 30, einheit: "g", name: "Spekulatiuscreme zum Bestreichen" }
+    ],
+    schritte: [
+      { titel: "Vorbereiten", text: "Den Backofen auf 180 °C Ober-/Unterhitze vorheizen und ein Blech mit Backpapier auslegen. Die Kekse mit der Hand grob zerbröseln." },
+      { titel: "Füllen", text: "Die erste Rolle Blätterteig ausrollen, gleichmäßig mit der Spekulatiuscreme für die Füllung bestreichen und die Keksbrösel darauf verteilen." },
+      { titel: "Zudecken und bestreichen", text: "Die zweite Rolle Blätterteig darüberlegen und leicht andrücken. Das Eigelb verquirlen und die Oberfläche damit bestreichen." },
+      { titel: "Schneiden und drehen", text: "Den Teig in etwa 16 Streifen schneiden, jeden Streifen ein paarmal eindrehen und mit etwas Abstand aufs Blech legen." },
+      { titel: "Backen", text: "Im vorgeheizten Ofen etwa 20 Minuten goldbraun backen." },
+      { titel: "Bestreichen", text: "Die restliche Spekulatiuscreme leicht erwärmen und die Stangen noch warm damit bestreichen. Vor dem Servieren kurz abkühlen lassen." }
+    ],
+    tipps: [
+      "Statt Twists kannst du den Teig auch in Quadrate oder mit Ausstechern in Sterne schneiden – dann die Backzeit etwas verkürzen.",
+      "Die Creme lässt sich leichter verstreichen, wenn sie kurz im warmen Wasserbad stand.",
+      "Am besten am selben Tag essen, dann sind sie am knusprigsten."
+    ]
   }
 ];
