@@ -1,10 +1,10 @@
 {
- "stand": 8,
- "datum": "2026-11-30 22:23",
+ "stand": 9,
+ "datum": "2026-11-30 22:24",
  "minApp": 13,
  "dateien": {
   "index.html": "417bfe23e6cc250e87214e275afc404cb4f605d43103efd3632eae5542a8ffbb",
-  "rezepte.js": "3fc9702a23d072049b2f6a7758bd736a1d78f7f8fe1cdaa2d84ed24141461098",
+  "rezepte.js": "a1d40d473749a200e79ebe6ee85a33fe7764fed7383ecb055696e2c5702a0e15",
   "daten.js": "de1191a5a12c63a5e35a8b80cfd13512c46d09a99ce6266b9a2675e139b60877",
   "bilder/asia-bratnudeln.jpg": "627f47dc69a66e5408d52f184f57aaf8f0e222263e2564f7cf11e640b9b2368d",
   "bilder/asia-glasnudelsalat.jpg": "78fa295e036dc0473e5400fa9869c37ce5c7fc21af9914acf76a33c8cef55c15",

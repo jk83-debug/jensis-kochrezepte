@@ -886,8 +886,7 @@ window.REZEPTE = [
       { menge: 50, einheit: "ml", name: "Pflanzenöl" },
       { menge: 1, einheit: "EL", name: "Apfelessig" },
       { gruppe: "Zum Bestreuen" },
-      { menge: 50, einheit: "g", name: "Mandelblättchen" },
-      { menge: null, einheit: "etwas", name: "Margarine oder Backpapier für die Form" }
+      { menge: 50, einheit: "g", name: "Mandelblättchen" }
     ],
     schritte: [
       { titel: "Pudding anrühren", text: "Für die Mandelcreme 2 EL Hafer-Kochcreme mit dem Puddingpulver und dem Zucker für die Creme in einer kleinen Schüssel mit dem Schneebesen klümpchenfrei verrühren." },
